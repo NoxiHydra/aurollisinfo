@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Aurollis info site
+
+- This is the marketing/info site for the Aurollis app, not the app itself: pages are static content plus client-side demos, with no backend. Why: the product lives in a separate project.
+- Shared layout (header, footer, aura backdrop, providers) lives in `src/routes/__root.tsx`; page sections and demos live in `src/components/site/`. Why: every route shares one shell.
+- Demo logic that mirrors the app's rules lives in `src/lib/pattern-engine.ts` with tests in `src/test/`. Why: the demos must state the app's real thresholds, so changes there need a test.
+- The site is dark-only; colours come from tokens in `src/styles.css`, and the aura presets swap `--aura-a/b/c` via `data-aura` on `<html>`. Why: one palette, repainted by the aura switcher.
+- Animations use `motion/react`; wrap new entrance effects in `Reveal` and keep `MotionConfig reducedMotion="user"`. Why: consistent motion that respects reduced-motion settings.
+- The live app address is `APP_URL` in `src/lib/site-content.ts`. Why: one place to change every "Open Aurollis" link.
