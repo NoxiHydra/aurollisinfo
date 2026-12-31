@@ -1,11 +1,10 @@
-import markAsset from "@/assets/aurollis-mark.png.asset.json";
 import { TAGLINE } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
 export function LogoMark({ className, spin = false }: { className?: string; spin?: boolean }) {
   return (
     <img
-      src={markAsset.url}
+      src="/images/aurollis-mark.png"
       alt=""
       width={320}
       height={320}
