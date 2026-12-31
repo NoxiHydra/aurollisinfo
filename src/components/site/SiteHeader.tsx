@@ -7,6 +7,7 @@ import { APP_URL, NAV_LINKS } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./theme";
 
 export function SiteHeader() {
   const { pathname } = useLocation();
@@ -62,6 +63,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <a
               href={APP_URL}
               target="_blank"

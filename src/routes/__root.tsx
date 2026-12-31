@@ -17,6 +17,7 @@ import { AuraProvider } from "@/components/site/aura";
 import { AuraBackdrop } from "@/components/site/AuraBackdrop";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { THEME_INIT_SCRIPT } from "@/components/site/theme";
 
 function NotFoundComponent() {
   return (
@@ -90,7 +91,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Aurollis learns your personal health baseline, detects meaningful changes, explains what changed and suggests safe next steps.",
       },
       { name: "author", content: "Aurollis" },
-      { name: "theme-color", content: "#000000" },
+      { name: "theme-color", content: "#000000", media: "(prefers-color-scheme: dark)" },
+      { name: "theme-color", content: "#f7f6fb", media: "(prefers-color-scheme: light)" },
       { property: "og:site_name", content: "Aurollis" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -114,8 +116,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>

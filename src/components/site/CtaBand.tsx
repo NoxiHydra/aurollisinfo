@@ -21,7 +21,7 @@ export function CtaBand({ title, lead }: { title: string; lead: string }) {
             alt=""
             loading="lazy"
             style={{ y }}
-            className="absolute inset-0 -z-10 h-[124%] w-full object-cover opacity-70"
+            className="absolute inset-0 -z-10 h-[124%] w-full object-cover opacity-30 dark:opacity-70"
           />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/40 to-transparent" />
           <LogoMark spin className="mx-auto h-16 w-16" />

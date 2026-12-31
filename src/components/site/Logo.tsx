@@ -9,7 +9,7 @@ export function LogoMark({ className, spin = false }: { className?: string; spin
       width={320}
       height={320}
       draggable={false}
-      className={cn("aspect-square select-none object-contain", spin && "animate-[spin-slow_28s_linear_infinite]", className)}
+      className={cn("aspect-square select-none object-contain [:root:not(.dark)_&]:brightness-75 [:root:not(.dark)_&]:saturate-150", spin && "animate-[spin-slow_28s_linear_infinite]", className)}
     />
   );
 }
