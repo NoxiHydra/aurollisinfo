@@ -23,6 +23,7 @@ import { AssistantDemo } from "@/components/site/AssistantDemo";
 import { BmiDemo } from "@/components/site/BmiDemo";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
+import { ScrollEnter } from "@/components/site/ScrollEnter";
 import { SpotlightCard } from "@/components/site/SpotlightCard";
 import { TimelineDemo } from "@/components/site/TimelineDemo";
 import { SCENARIOS, detectPattern, type PatternStatus } from "@/lib/pattern-engine";
@@ -55,19 +56,59 @@ const SECTIONS: { id: string; label: string; icon: LucideIcon }[] = [
   { id: "smart-aid", label: "Smart Aid", icon: ShieldPlus },
 ];
 
-const STATUS_UI: Record<PatternStatus, { label: string; text: string; bg: string; soft: string }> = {
-  normal: { label: "Normal", text: "text-status-normal", bg: "bg-status-normal", soft: "bg-status-normal-soft" },
-  change: { label: "Change", text: "text-status-change", bg: "bg-status-change", soft: "bg-status-change-soft" },
-  important: { label: "Important", text: "text-status-important", bg: "bg-status-important", soft: "bg-status-important-soft" },
-};
+const STATUS_UI: Record<PatternStatus, { label: string; text: string; bg: string; soft: string }> =
+  {
+    normal: {
+      label: "Normal",
+      text: "text-status-normal",
+      bg: "bg-status-normal",
+      soft: "bg-status-normal-soft",
+    },
+    change: {
+      label: "Change",
+      text: "text-status-change",
+      bg: "bg-status-change",
+      soft: "bg-status-change-soft",
+    },
+    important: {
+      label: "Important",
+      text: "text-status-important",
+      bg: "bg-status-important",
+      soft: "bg-status-important-soft",
+    },
+  };
 
 const EXTRAS = [
-  { icon: PlayCircle, title: "Demo Mode", body: "Three stages of sample data: a stable baseline, an unusual pattern, and a return to baseline. Sample entries are always labelled." },
-  { icon: Mic, title: "Hands-free voice", body: "Turn on wake-word listening, say “Hey Aurollis” on any page and ask your question out loud." },
-  { icon: RefreshCcw, title: "Optional account", body: "Works without signing in. Create an account to sync measurements, BMI history and Smart Aid reports across devices." },
-  { icon: Download, title: "Install it", body: "Add Aurollis to your phone's home screen and open it like any other app." },
-  { icon: Palette, title: "Your look", body: "Light or dark, glass or solid panels, and five aura colour moods." },
-  { icon: Watch, title: "Watch-ready", body: "A Smart Aid Watch is planned. Today the watch SOS is a simulation for testing only; no hardware is connected." },
+  {
+    icon: PlayCircle,
+    title: "Demo Mode",
+    body: "Three stages of sample data: a stable baseline, an unusual pattern, and a return to baseline. Sample entries are always labelled.",
+  },
+  {
+    icon: Mic,
+    title: "Hands-free voice",
+    body: "Turn on wake-word listening, say “Hey Aurollis” on any page and ask your question out loud.",
+  },
+  {
+    icon: RefreshCcw,
+    title: "Optional account",
+    body: "Works without signing in. Create an account to sync measurements, BMI history and Smart Aid reports across devices.",
+  },
+  {
+    icon: Download,
+    title: "Install it",
+    body: "Add Aurollis to your phone's home screen and open it like any other app.",
+  },
+  {
+    icon: Palette,
+    title: "Your look",
+    body: "Light or dark, glass or solid panels, and five aura colour moods.",
+  },
+  {
+    icon: Watch,
+    title: "Watch-ready",
+    body: "A Smart Aid Watch is planned. Today the watch SOS is a simulation for testing only; no hardware is connected.",
+  },
 ];
 
 function FeatureRow({
@@ -90,7 +131,10 @@ function FeatureRow({
   flip?: boolean;
 }) {
   return (
-    <section id={id} className="mx-auto grid max-w-6xl scroll-mt-28 items-center gap-10 px-5 pt-28 sm:px-8 lg:grid-cols-2">
+    <section
+      id={id}
+      className="mx-auto grid max-w-6xl scroll-mt-28 items-center gap-10 px-5 pt-28 sm:px-8 lg:grid-cols-2"
+    >
       <Reveal className={cn(flip && "lg:order-2")}>
         <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand">
           <Icon className="size-6" aria-hidden />
@@ -107,9 +151,9 @@ function FeatureRow({
           ))}
         </ul>
       </Reveal>
-      <Reveal delay={0.12} className={cn(flip && "lg:order-1")}>
+      <ScrollEnter from={flip ? "left" : "right"} className={cn(flip && "lg:order-1")}>
         {children}
-      </Reveal>
+      </ScrollEnter>
     </section>
   );
 }
@@ -132,11 +176,17 @@ function DashboardDemo() {
             onClick={() => setStatus(key)}
             className={cn(
               "relative flex-1 rounded-full px-3 py-2 text-sm font-semibold transition-colors",
-              status === key ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+              status === key
+                ? "text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {status === key ? (
-              <motion.span layoutId="dash-pill" className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
+              <motion.span
+                layoutId="dash-pill"
+                className="absolute inset-0 rounded-full bg-primary"
+                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+              />
             ) : null}
             <span className="relative">{STATUS_UI[key].label}</span>
           </button>
@@ -152,12 +202,19 @@ function DashboardDemo() {
       >
         <div className="flex items-center gap-3">
           <span className="relative grid size-8 place-items-center">
-            <span className={cn("absolute inset-0 animate-[pulse-ring_2.4s_ease-out_infinite] rounded-full", ui.bg)} />
+            <span
+              className={cn(
+                "absolute inset-0 animate-[pulse-ring_2.4s_ease-out_infinite] rounded-full",
+                ui.bg,
+              )}
+            />
             <span className={cn("relative size-3.5 rounded-full", ui.bg)} />
           </span>
           <p className={cn("text-xs font-bold uppercase tracking-[0.2em]", ui.text)}>{ui.label}</p>
         </div>
-        <p className="mt-4 font-display text-xl font-medium leading-snug sm:text-2xl">{pattern.headline}</p>
+        <p className="mt-4 font-display text-xl font-medium leading-snug sm:text-2xl">
+          {pattern.headline}
+        </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{pattern.summary}</p>
       </motion.div>
     </div>
@@ -202,16 +259,30 @@ function InsightsDemo() {
           </li>
         ))}
       </ul>
-      <p className="mt-5 text-xs text-muted-foreground">Sample numbers. Strength describes the signal, not medical certainty.</p>
+      <p className="mt-5 text-xs text-muted-foreground">
+        Sample numbers. Strength describes the signal, not medical certainty.
+      </p>
     </div>
   );
 }
 
 function SmartAidDemo() {
   const steps = [
-    { icon: Siren, title: "You activate Emergency Mode", body: "By button, by saying “Aurollis, I need help” with voice SOS on, or hands-free." },
-    { icon: MapPin, title: "A record is saved", body: "Your location (if you allow it) and a health summary are saved as an emergency record for the responder console." },
-    { icon: ShieldPlus, title: "You stay in control", body: "Calling, messaging and sharing always ask for your confirmation first." },
+    {
+      icon: Siren,
+      title: "You activate Emergency Mode",
+      body: "By button, by saying “Aurollis, I need help” with voice SOS on, or hands-free.",
+    },
+    {
+      icon: MapPin,
+      title: "A record is saved",
+      body: "Your location (if you allow it) and a health summary are saved as an emergency record for the responder console.",
+    },
+    {
+      icon: ShieldPlus,
+      title: "You stay in control",
+      body: "Calling, messaging and sharing always ask for your confirmation first.",
+    },
   ];
   const [active, setActive] = useState(0);
   return (
@@ -227,9 +298,19 @@ function SmartAidDemo() {
                 aria-expanded={on}
                 onClick={() => setActive(i)}
                 onMouseEnter={() => setActive(i)}
-                className={cn("flex w-full gap-4 rounded-2xl p-4 text-left transition-colors", on ? "bg-status-important-soft" : "hover:bg-accent")}
+                className={cn(
+                  "flex w-full gap-4 rounded-2xl p-4 text-left transition-colors",
+                  on ? "bg-status-important-soft" : "hover:bg-accent",
+                )}
               >
-                <span className={cn("grid size-10 shrink-0 place-items-center rounded-full transition-colors", on ? "bg-status-important text-primary-foreground" : "bg-accent text-muted-foreground")}>
+                <span
+                  className={cn(
+                    "grid size-10 shrink-0 place-items-center rounded-full transition-colors",
+                    on
+                      ? "bg-status-important text-primary-foreground"
+                      : "bg-accent text-muted-foreground",
+                  )}
+                >
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <span>
@@ -248,8 +329,9 @@ function SmartAidDemo() {
         })}
       </ol>
       <p className="glass-tile mt-4 p-4 text-xs leading-relaxed text-muted-foreground">
-        Honest limits: Smart Aid never replaces emergency services. Automatic routing to emergency departments is not
-        confirmed. When someone is in danger, call your local emergency number directly.
+        Honest limits: Smart Aid never replaces emergency services. Automatic routing to emergency
+        departments is not confirmed. When someone is in danger, call your local emergency number
+        directly.
       </p>
     </div>
   );
@@ -276,7 +358,8 @@ function FeaturesPage() {
           transition={{ delay: 0.25, duration: 0.7 }}
           className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground"
         >
-          Every demo on this page is live. Tap, drag and switch things to see how each part of Aurollis behaves.
+          Every demo on this page is live. Tap, drag and switch things to see how each part of
+          Aurollis behaves.
         </motion.p>
         <motion.nav
           aria-label="Feature sections"
@@ -323,7 +406,11 @@ function FeaturesPage() {
         eyebrow="Vitals"
         title="A few seconds of logging a day"
         body="Enter sleep, steps, water and resting heart rate, review your history, and work out your BMI. Every entry feeds your personal baseline."
-        points={["Four core signals plus BMI with saved history.", "Works on this device without an account.", "Try the calculator: it is the real one."]}
+        points={[
+          "Four core signals plus BMI with saved history.",
+          "Works on this device without an account.",
+          "Try the calculator: it is the real one.",
+        ]}
         flip
       >
         <BmiDemo />
@@ -390,7 +477,10 @@ function FeaturesPage() {
             return (
               <Reveal key={extra.title} delay={i * 0.05}>
                 <SpotlightCard className="group h-full p-6">
-                  <Icon className="size-6 text-brand transition-transform duration-500 group-hover:scale-125" aria-hidden />
+                  <Icon
+                    className="size-6 text-brand transition-transform duration-500 group-hover:scale-125"
+                    aria-hidden
+                  />
                   <h3 className="mt-4 text-lg font-medium">{extra.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{extra.body}</p>
                 </SpotlightCard>
@@ -400,7 +490,10 @@ function FeaturesPage() {
         </div>
       </section>
 
-      <CtaBand title="Ready to meet your baseline?" lead="Open the app and explore every screen with Demo Mode before you log a single day." />
+      <CtaBand
+        title="Ready to meet your baseline?"
+        lead="Open the app and explore every screen with Demo Mode before you log a single day."
+      />
     </>
   );
 }
