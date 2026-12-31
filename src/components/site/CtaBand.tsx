@@ -2,7 +2,6 @@ import { ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
-import bgAsset from "@/assets/midnight-current.webp.asset.json";
 import { APP_URL } from "@/lib/site-content";
 
 import { LogoMark } from "./Logo";
@@ -18,7 +17,7 @@ export function CtaBand({ title, lead }: { title: string; lead: string }) {
       <Reveal>
         <div ref={ref} className="glass-panel relative overflow-hidden px-6 py-16 text-center sm:px-12 sm:py-24">
           <motion.img
-            src={bgAsset.url}
+            src="/images/midnight-current.webp"
             alt=""
             loading="lazy"
             style={{ y }}
