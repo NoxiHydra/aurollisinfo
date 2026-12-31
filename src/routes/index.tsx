@@ -23,6 +23,7 @@ import { LogoMark } from "@/components/site/Logo";
 import { Pipeline } from "@/components/site/Pipeline";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
 import { SpotlightCard } from "@/components/site/SpotlightCard";
+import { WatchDevice } from "@/components/site/WatchJourney";
 import { Waveform } from "@/components/site/Waveform";
 import { APP_URL } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
@@ -268,6 +269,31 @@ function Index() {
             );
           })}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pt-28 sm:px-8">
+        <Reveal>
+          <Link to="/watch" className="group block rounded-[1.75rem] outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+            <div className="glass-panel grid items-center gap-10 overflow-hidden p-7 sm:p-10 md:grid-cols-[1fr_auto]">
+              <div>
+                <p className="eyebrow">New · Smart Aid Watch</p>
+                <h2 className="mt-3 text-3xl font-medium sm:text-4xl">
+                  Scroll your way <span className="text-aura">inside the watch.</span>
+                </h2>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+                  A wrist SOS that opens Emergency Mode in Aurollis. Step into the watch, see each feature, and try the SOS
+                  button yourself.
+                </p>
+                <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform group-hover:scale-[1.04]">
+                  Step inside <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </span>
+              </div>
+              <div className="mx-auto px-10 py-16 transition-transform duration-700 group-hover:rotate-[-6deg] group-hover:scale-110">
+                <WatchDevice className="h-52" />
+              </div>
+            </div>
+          </Link>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pt-28 sm:px-8">
